@@ -1,0 +1,35 @@
+{
+  "name": "job-queue-scraper",
+  "version": "0.1.0",
+  "description": "Learning project: scraper + enrichment pipeline built on BullMQ + Redis to explore job queue, batch, retry, DLQ, rate-limit, and scheduling concepts.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "start:api": "node src/server.js",
+    "start:workers": "node src/workers/index.js",
+    "start:scheduler": "node src/scheduler.js",
+    "sample": "node scripts/enqueue-sample.js",
+    "migrate": "node scripts/migrate.js",
+    "lint": "eslint .",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@bull-board/api": "^6.5.0",
+    "@bull-board/express": "^6.5.0",
+    "axios": "^1.7.7",
+    "bullmq": "^5.28.0",
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "ioredis": "^5.4.1",
+    "pg": "^8.13.1",
+    "pino": "^9.5.0",
+    "pino-pretty": "^13.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.15.0"
+  }
+}
